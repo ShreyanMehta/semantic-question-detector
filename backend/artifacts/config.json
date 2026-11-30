@@ -1,0 +1,6 @@
+{
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "threshold": 0.32898287960527817,
+    "embedding_dimension": 384,
+    "feature_dimension": 768
+}
