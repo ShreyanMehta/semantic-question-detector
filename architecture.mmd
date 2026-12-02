@@ -1,0 +1,17 @@
+flowchart TD
+    A[User enters Question 1 and Question 2] --> B[Streamlit interface]
+    B --> C[Load cached inference function]
+    C --> D[MiniLM sentence encoder]
+    D --> E[Two normalized 384-dimensional embeddings]
+    E --> F[Pairwise feature engineering]
+    F --> G[Absolute difference: 384 features]
+    F --> H[Element-wise product: 384 features]
+    G --> I[Concatenate: 768 features]
+    H --> I
+    I --> J[Logistic Regression classifier]
+    J --> K[Duplicate probability]
+    K --> L[Validation-selected threshold]
+    L --> M[Duplicate / non-duplicate result]
+    E --> N[Cosine similarity]
+    M --> O[Streamlit results]
+    N --> O

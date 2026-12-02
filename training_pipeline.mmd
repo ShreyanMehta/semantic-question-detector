@@ -1,0 +1,13 @@
+flowchart TD
+    A[Quora Question Pairs] --> B[Remove missing and empty pairs]
+    B --> C[Stratified train / validation / test split]
+    C --> D[Encode each question with all-MiniLM-L6-v2]
+    D --> E[384-dimensional normalized embeddings]
+    E --> F[Pairwise feature engineering]
+    F --> G[Absolute difference]
+    F --> H[Element-wise product]
+    G --> I[768-dimensional concatenated vector]
+    H --> I
+    I --> J[Train Logistic Regression on training data]
+    J --> K[Select decision threshold on validation data]
+    K --> L[Evaluate once on held-out test data]
